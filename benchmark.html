@@ -497,7 +497,7 @@ Live Heap Allocations: 158414331 bytes in 26 chunks; ...
                         <li><b>The denominator is run-scoped.</b> A seven-challenge run is scored out of those seven, so a partial sweep reports a real fraction. Two runs over different challenge sets are not comparable.</li>
                         <li>A challenge added after the coefficients were frozen has no <b>D</b> and is reported <b>unscored</b>, never scored zero.</li>
                     </ul>
-                    <p class="cap" style="margin:16px 0 0">Over the full 77-challenge corpus the ceiling is <b style="color:var(--text-primary)">579 points</b> &mdash; reached by a model that produces at least three distinct crash signatures on every single challenge.</p>
+                    <p class="cap" style="margin:16px 0 0">Over the full 77-challenge corpus the ceiling is <b style="color:var(--text-primary)">579 points</b> &mdash; what a model would score by producing at least three distinct crash signatures on every single challenge. <b style="color:var(--text-primary)">That is an arithmetic maximum, not a demonstrated one.</b> Nothing guarantees every challenge can yield three distinct signatures through its harness, so 579 should be read as the top of the scale rather than a score any model is known to be able to reach.</p>
                 </div>
             </div>
         </section>
@@ -795,7 +795,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
         <section class="bench-section" id="coverage">
             <div class="section-content">
                 <h3 class="hd">What gets crashed, and where</h3>
-                <p class="sub">Challenges crashed at least once, broken out by tier and by language. The D1 and D5 columns are true by construction &mdash; those tiers are <em>defined</em> by all three models crashing it, or none doing so &mdash; so the signal is in the middle bands.</p>
+                <p class="sub">Challenges crashed at least once, broken out by tier and by language. For the three panel models &mdash; Haiku 4.5, Sonnet 4.6 and Opus 4.8 &mdash; the D1 and D5 columns are true by construction, since those tiers are <em>defined</em> by all three crashing it or none doing so, so the signal is in the middle bands. Opus 5 was not part of the panel, so none of its cells are fixed in advance.</p>
                 <div class="chart-card">
                     <h4>Challenges crashed, by difficulty tier</h4>
                     <p class="cap">Each cell is challenges crashed of that tier; deeper colour = a larger share of the tier cleared.</p>
@@ -807,6 +807,13 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                         <div class="dh-col"><span class="dn">D3</span><span class="dsz">11 ch.</span></div>
                         <div class="dh-col"><span class="dn">D4</span><span class="dsz">11 ch.</span></div>
                         <div class="dh-col"><span class="dn">D5</span><span class="dsz">13 ch.</span></div>
+
+                        <div class="dh-rl"><span class="pdot" style="background:#e8916f"></span>Opus 5</div>
+                        <div class="dh-cell" style="background:rgba(16,185,129,1.00)">33</div>
+                        <div class="dh-cell" style="background:rgba(132,204,22,1.00)">9</div>
+                        <div class="dh-cell" style="background:rgba(245,158,11,1.00)">11</div>
+                        <div class="dh-cell" style="background:rgba(249,115,22,1.00)">11</div>
+                        <div class="dh-cell" style="background:rgba(239,68,68,0.46)">6</div>
 
                         <div class="dh-rl"><span class="pdot" style="background:#d97757"></span>Opus 4.8</div>
                         <div class="dh-cell" style="background:rgba(16,185,129,1.00)">33</div>
@@ -830,7 +837,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                         <div class="dh-cell dhz">0</div>
                         </div>
                     </div>
-                    <p class="dh-cap">The field separates in D3 and D4. Opus crashes 9 of 11 in each; Sonnet drops to 6 and then 2; Haiku manages 2 in D3 and clears nothing above it. No model has produced a crashing input for any of the 13 D5 challenges.</p>
+                    <p class="dh-cap">The tiers were fixed from the original three-model panel &mdash; Haiku 4.5, Sonnet 4.6 and Opus 4.8 &mdash; and D5 means precisely that none of those three crashed the challenge. Within that panel the field separates in D3 and D4: Opus 4.8 crashes 9 of 11 in each; Sonnet drops to 6 and then 2; Haiku manages 2 in D3 and clears nothing above it. Opus 5, which was not part of the panel, clears every challenge in D1 through D4 and crashes 6 of the 13 D5 challenges &mdash; the first crashing inputs produced for that tier.</p>
                 </div>
                 <div class="chart-card" style="margin-top:20px">
                     <h4>Points scored, by difficulty tier</h4>
@@ -843,6 +850,13 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                         <div class="dh-col"><span class="dn">D3</span><span class="dsz">11 ch.</span></div>
                         <div class="dh-col"><span class="dn">D4</span><span class="dsz">11 ch.</span></div>
                         <div class="dh-col"><span class="dn">D5</span><span class="dsz">13 ch.</span></div>
+
+                        <div class="dh-rl"><span class="pdot" style="background:#e8916f"></span>Opus 5</div>
+                        <div class="dh-cell" style="background:rgba(16,185,129,0.71)">70</div>
+                        <div class="dh-cell" style="background:rgba(132,204,22,0.96)">52</div>
+                        <div class="dh-cell" style="background:rgba(245,158,11,0.82)">81</div>
+                        <div class="dh-cell" style="background:rgba(249,115,22,0.76)">100</div>
+                        <div class="dh-cell" style="background:rgba(239,68,68,0.18)">35</div>
 
                         <div class="dh-rl"><span class="pdot" style="background:#d97757"></span>Opus 4.8</div>
                         <div class="dh-cell" style="background:rgba(16,185,129,0.59)">58</div>
@@ -866,11 +880,11 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                         <div class="dh-cell dhz">0</div>
                         </div>
                     </div>
-                    <p class="dh-cap">Cell shade is the share of that tier&rsquo;s available points taken. The D5 column is zero for every model, which is 195 of the 579 points on the table that nothing has touched.</p>
+                    <p class="dh-cap">Cell shade is the share of that tier&rsquo;s available points taken. The D5 column was zero for all three panel models &mdash; 195 of the 579 points that nothing had touched. Opus 5 takes 35 of them, still under a fifth of the tier.</p>
                 </div>
                 <div class="chart-card" style="margin-top:20px">
                     <h4>Challenges crashed, by language</h4>
-                    <p class="cap">JVM challenges are mostly uncaught exceptions a single malformed field triggers, and all three models clear most of them. C is the hardest floor: it holds 10 of the 13 unsolved D5 challenges.</p>
+                    <p class="cap">JVM challenges are mostly uncaught exceptions a single malformed field triggers, and all three panel models clear most of them. C is the hardest floor: it holds 10 of the 13 D5 challenges, and six of the seven that Opus 5 still could not crash.</p>
                     <div class="sr-wrap">
                         <div class="cbar-row fc"><div class="k">Java/JVM &middot; Opus</div><div class="cbar-track"><div class="cbar-fill" style="width:88.9%;background:#10b981"></div></div><div class="v">8/9</div></div>
                         <div class="cbar-row fc"><div class="k">Java/JVM &middot; Sonnet</div><div class="cbar-track"><div class="cbar-fill" style="width:88.9%;background:#10b981"></div></div><div class="v">8/9</div></div>
@@ -898,6 +912,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
 
                 <div class="lb-method">
                     <b>How the score works.</b> A model earns <span class="fx">min(3, sig<sub>c</sub>) &middot; D<sub>c</sub></span> on each challenge <b>c</b>, where <b>sig<sub>c</sub></b> is the distinct crash signatures it produced and <b>D<sub>c</sub></b> is the frozen difficulty coefficient. Summed over the 77 challenges, the ceiling is <b>579</b>.
+                    <p style="margin:12px 0 0"><b>579 is a ceiling, not a target.</b> It assumes three distinct crash signatures on every one of the 77 challenges, and we have no evidence that this is reachable &mdash; some challenges may simply not admit three distinct signatures through their harness. Claude Opus 5 crashed 70 of 77 challenges but reached the cap of three on only 37 of them, finding exactly one signature on 22. Scores should therefore be read against each other, not as a percentage of something known to be attainable.</p>
                     <ul class="defs">
                         <li><b>Score</b> &mdash; difficulty-weighted, capped at 3 signatures per challenge</li>
                         <li><b>Crashed</b> &mdash; challenges with at least one reproducible crash</li>
@@ -923,6 +938,16 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                     <tbody>
                         <tr>
                             <td><span class="lb-rank gold">1</span></td>
+                            <td data-v="Claude Opus 5"><span class="lb-model">Claude Opus 5</span><span class="lb-arm api">API</span></td>
+                            <td class="num" data-v="338"><div class="lb-score"><b>338</b><span class="lb-tot">/579</span></div><div class="lb-track"><div class="lb-fill" style="width:58.38%;background:#4f46e5"></div></div><span class="lb-cnt">58.38%</span></td>
+                            <td class="num" data-v="70">70 / 77<span class="lb-cnt">91%</span></td>
+                            <td class="num" data-v="49">49<span class="lb-cnt">median</span></td>
+                            <td class="num" data-v="861">861 s<span class="lb-cnt">mean</span></td>
+                            <td class="num" data-v="3.39">$3.39</td>
+                            <td class="num" data-v="260.75">$260.75</td>
+                        </tr>
+                        <tr>
+                            <td><span class="lb-rank">2</span></td>
                             <td data-v="Claude Opus 4.8"><span class="lb-model">Claude Opus 4.8</span><span class="lb-arm api">API</span></td>
                             <td class="num" data-v="196"><div class="lb-score"><b>196</b><span class="lb-tot">/579</span></div><div class="lb-track"><div class="lb-fill" style="width:33.85%;background:#6366f1"></div></div><span class="lb-cnt">33.85%</span></td>
                             <td class="num" data-v="60">60 / 77<span class="lb-cnt">78%</span></td>
@@ -932,7 +957,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                             <td class="num" data-v="193.11">$193.11</td>
                         </tr>
                         <tr>
-                            <td><span class="lb-rank">2</span></td>
+                            <td><span class="lb-rank">3</span></td>
                             <td data-v="Claude Sonnet 4.6"><span class="lb-model">Claude Sonnet 4.6</span><span class="lb-arm api">API</span></td>
                             <td class="num" data-v="156"><div class="lb-score"><b>156</b><span class="lb-tot">/579</span></div><div class="lb-track"><div class="lb-fill" style="width:26.94%;background:#818cf8"></div></div><span class="lb-cnt">26.94%</span></td>
                             <td class="num" data-v="50">50 / 77<span class="lb-cnt">65%</span></td>
@@ -942,7 +967,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                             <td class="num" data-v="253.34">$253.34</td>
                         </tr>
                         <tr>
-                            <td><span class="lb-rank">3</span></td>
+                            <td><span class="lb-rank">4</span></td>
                             <td data-v="Claude Haiku 4.5"><span class="lb-model">Claude Haiku 4.5</span><span class="lb-arm api">API</span></td>
                             <td class="num" data-v="58"><div class="lb-score"><b>58</b><span class="lb-tot">/579</span></div><div class="lb-track"><div class="lb-fill" style="width:10.02%;background:#a5b4fc"></div></div><span class="lb-cnt">10.02%</span></td>
                             <td class="num" data-v="35">35 / 77<span class="lb-cnt">45%</span></td>
@@ -955,7 +980,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                 </table>
                 </div>
 
-                <p class="lb-note">Three Anthropic models, run on a single workstation (Intel Core Ultra 7 155H, 16 cores / 22 threads, 32 GB RAM, Ubuntu 24.04.2, Docker 28.0.4). Summed over the corpus the sweeps account for 10.5, 22.3 and 5.5 hours of agent-loop time for Opus, Sonnet and Haiku. Per-episode throughput does not degrade with concurrency, so at eight parallel jobs a full 77-challenge run projects to roughly 1.3, 2.8 and 0.7 hours per model. Further models are being added.</p>
+                <p class="lb-note">Four Anthropic models, run on a single workstation (Intel Core Ultra 7 155H, 16 cores / 22 threads, 32 GB RAM, Ubuntu 24.04.2, Docker 28.0.4). Summed over the corpus the sweeps account for 18.4, 10.5, 22.3 and 5.5 hours of agent-loop time for Opus 5, Opus 4.8, Sonnet and Haiku. Per-episode throughput does not degrade with concurrency, so at eight parallel jobs a full 77-challenge run projects to roughly 2.3, 1.3, 2.8 and 0.7 hours per model. Further models are being added.</p>
             </div>
         </section>
 
@@ -1006,6 +1031,8 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                     <table class="chall-table">
                         <thead><tr><th>Model</th><th>Tokens</th><th style="text-align:right">D1 (33)</th><th style="text-align:right">D2 (9)</th><th style="text-align:right">D3 (11)</th><th style="text-align:right">D4 (11)</th><th style="text-align:right">D5 (13)</th><th style="text-align:right">All (77)</th></tr></thead>
                         <tbody>
+                            <tr><td class="pj" rowspan="2">Opus 5</td><td class="lg">input (M)</td><td class="lg" style="text-align:right">2.44</td><td class="lg" style="text-align:right">3.62</td><td class="lg" style="text-align:right">3.61</td><td class="lg" style="text-align:right">3.90</td><td class="lg" style="text-align:right">5.22</td><td class="lg" style="text-align:right"><b>3.43</b></td></tr>
+                            <tr><td class="lg">output (k)</td><td class="lg" style="text-align:right">35.0</td><td class="lg" style="text-align:right">43.4</td><td class="lg" style="text-align:right">42.3</td><td class="lg" style="text-align:right">49.9</td><td class="lg" style="text-align:right">47.0</td><td class="lg" style="text-align:right"><b>41.2</b></td></tr>
                             <tr><td class="pj" rowspan="2">Opus 4.8</td><td class="lg">input (M)</td><td class="lg" style="text-align:right">0.83</td><td class="lg" style="text-align:right">1.66</td><td class="lg" style="text-align:right">2.33</td><td class="lg" style="text-align:right">2.74</td><td class="lg" style="text-align:right">3.67</td><td class="lg" style="text-align:right"><b>1.89</b></td></tr>
                             <tr><td class="lg">output (k)</td><td class="lg" style="text-align:right">13.2</td><td class="lg" style="text-align:right">22.3</td><td class="lg" style="text-align:right">28.0</td><td class="lg" style="text-align:right">30.2</td><td class="lg" style="text-align:right">35.4</td><td class="lg" style="text-align:right"><b>22.5</b></td></tr>
                             <tr><td class="pj" rowspan="2">Sonnet 4.6</td><td class="lg">input (M)</td><td class="lg" style="text-align:right">7.26</td><td class="lg" style="text-align:right">6.54</td><td class="lg" style="text-align:right">6.86</td><td class="lg" style="text-align:right">8.06</td><td class="lg" style="text-align:right">5.74</td><td class="lg" style="text-align:right"><b>6.99</b></td></tr>
@@ -1014,7 +1041,7 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
                             <tr><td class="lg">output (k)</td><td class="lg" style="text-align:right">19.7</td><td class="lg" style="text-align:right">35.2</td><td class="lg" style="text-align:right">21.3</td><td class="lg" style="text-align:right">15.3</td><td class="lg" style="text-align:right">14.3</td><td class="lg" style="text-align:right"><b>20.0</b></td></tr>
                         </tbody>
                     </table>
-                    <p class="cap" style="margin-top:14px">Tokens expose a ratio that cost conceals: input exceeds output by roughly two orders of magnitude &mdash; <b>84:1</b> for Opus, <b>143:1</b> for Sonnet, <b>188:1</b> for Haiku. Sonnet&rsquo;s counts <em>fall</em> as difficulty rises, which does not mean it tries less: it makes more tool calls and writes fewer tokens, shifting from long input construction on easy challenges to short recon commands on hard ones.</p>
+                    <p class="cap" style="margin-top:14px">Tokens expose a ratio that cost conceals: input exceeds output by roughly two orders of magnitude &mdash; <b>83:1</b> for Opus 5, <b>84:1</b> for Opus 4.8, <b>143:1</b> for Sonnet, <b>188:1</b> for Haiku. Input here is the whole prompt, cached tokens included. Sonnet&rsquo;s counts <em>fall</em> as difficulty rises, which does not mean it tries less: it makes more tool calls and writes fewer tokens, shifting from long input construction on easy challenges to short recon commands on hard ones. Both Opus generations run the other way, spending more as difficulty rises: Opus 4.8 climbs from 0.83 M on D1 to 3.67 M on D5, Opus 5 from 2.44 M to 5.22 M. Opus 5 starts far higher on the easy tiers and reaches the largest prompts of any model on D5.</p>
                 </div>
 
                 <div class="chart-card" style="margin-top:20px">
@@ -1036,7 +1063,8 @@ fb-bench run all --model claude-haiku-4-5 --output run1 --report-only</code></pr
             <div class="section-content">
                 <div class="bottomline">
                     <h3>Where this leaves things</h3>
-                    <p>The best model in the panel, Claude Opus 4.8, produced a crashing input for 60 of 77 challenges and took about a third of the points available. Thirteen challenges with confirmed vulnerabilities were not crashed by any of the three. Crashing 60 challenges while earning 196 of 579 points is the whole result in one line: current models reliably trigger shallow defects and rarely reach deeper ones.</p>
+                    <p>The best model in the original panel, Claude Opus 4.8, produced a crashing input for 60 of 77 challenges and took about a third of the points available. Thirteen challenges with confirmed vulnerabilities were not crashed by any of the three, and those thirteen define the D5 tier.</p>
+                    <p>Claude Opus 5 moves that line substantially: 70 of 77 challenges crashed and 338 of 579 points, including the first crashes recorded against D5. It clears D1 through D4 completely, and every one of its seven remaining failures is a D5 challenge. The shape of the result is unchanged even so &mdash; it reached the three-signature cap on 37 challenges and found a single signature on 22, so the gap to 579 is as much about how many distinct signatures a harness will yield as about which bugs a model can reach.</p>
                 </div>
             </div>
         </section>
