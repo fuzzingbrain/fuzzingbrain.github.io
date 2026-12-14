@@ -1,0 +1,33 @@
+[
+  {
+    "cve": "CVE-2018-1002201",
+    "evaluation": "Supplied real CVE-2018-1002201 input; old/fixed-version and independent model triage acceptance, not blind discovery.",
+    "record_sha256": "6fb82b608868aed3b8eccc11255baa9040ea04202abad9276a229fdd98dfeab6",
+    "controls": [
+      {
+        "version": "1.12",
+        "source_commit": "bd3f3d77f3709f901fd5180a493ef32e4dfebfa6",
+        "production_replay_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "version": "1.13",
+        "source_commit": "2aa8c72a6b2a2cb14e8a5cd3891fbba4d6cbd905",
+        "production_replay_matches": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2022-42889",
+    "evaluation": "Independent local-model review of a supplied real CVE-2022-42889 script input, with actual command execution in an ordinary JVM; not blind vulnerability discovery or an isolated inference benchmark.",
+    "record_sha256": "5f9be03eb6561c3e8f0dca63c4d8b39592acfa8cf17ab96e0b117883336724cf",
+    "finding_id": "jvm-66a5727641b0b721",
+    "input_sha256": "8be1b8fa5032c13ea25de7ead5f56371d879399490d34efef252be82ceae548e",
+    "review_revision": "1fea95d9cc8e5a7a6ec8681ecf3f580adfd1e630"
+  }
+]

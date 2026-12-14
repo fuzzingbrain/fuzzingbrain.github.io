@@ -74,7 +74,8 @@
                     <p class="hero-subtitle">FuzzingBrain is a Cyber Reasoning System that finds, proves, and fixes security bugs without humans in the loop — <strong>124 zero-day vulnerabilities</strong> reported across <strong>53 open source projects</strong>, 82 already patched upstream.</p>
 
                     <div class="hero-buttons">
-                        <a href="disclosures.html" class="btn btn-primary">
+                        <a href="#fbv3-findings" class="btn btn-primary">FBV3 Findings</a>
+                        <a href="disclosures.html" class="btn btn-secondary">
                             <svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                             View Public Disclosures
                         </a>
@@ -122,6 +123,28 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="fbv3-findings" class="about" aria-labelledby="fbv3-findings-title">
+            <div class="section-content">
+                <div class="section-head">
+                    <h2 class="section-title" id="fbv3-findings-title">FBV3 Findings</h2>
+                    <p class="section-lead">FBV3 reproduced these previously disclosed Java vulnerabilities using supplied inputs.</p>
+                </div>
+                <div class="card-grid">
+                    <article class="card about-card">
+                        <h3>ZT Zip · Archive path traversal</h3>
+                        <p>Extracting the test archive with version 1.12 wrote a file outside the destination directory. Replaying the input against version 1.13 produced no such file.</p>
+                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-1002201">CVE-2018-1002201</a>
+                    </article>
+                    <article class="card about-card">
+                        <h3>Apache Commons Text · Code execution</h3>
+                        <p>In version 1.9, evaluating the supplied string through script interpolation executed a command in an ordinary JVM.</p>
+                        <a href="https://commons.apache.org/proper/commons-text/security.html">Apache advisory for CVE-2022-42889</a>
+                    </article>
+                </div>
+                <p><a class="btn btn-secondary" href="assets/fbv3-findings.json">View reproduction records (JSON)</a></p>
             </div>
         </section>
 
