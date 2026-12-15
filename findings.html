@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected research findings — FuzzingBrain</title>
+    <meta name="description" content="Explore 50 research findings with CVE identifiers, recorded credits and public sources.">
+    <link rel="canonical" href="https://fuzzingbrain.github.io/findings.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Selected research findings — FuzzingBrain">
+    <meta property="og:description" content="Explore 50 research findings with CVE identifiers, recorded credits and public sources.">
+    <meta property="og:url" content="https://fuzzingbrain.github.io/findings.html">
+    <meta property="og:image" content="https://fuzzingbrain.github.io/assets/images/fuzzbrain.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Selected research findings — FuzzingBrain">
+    <meta name="twitter:description" content="Explore 50 research findings with CVE identifiers, recorded credits and public sources.">
+    <meta name="twitter:image" content="https://fuzzingbrain.github.io/assets/images/fuzzbrain.jpg">
+    <link rel="icon" type="image/jpeg" href="assets/images/fuzzbrain.jpg">
+    <link rel="stylesheet" href="styles.css?v=20260720">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <img src="assets/images/fuzzbrain.jpg" alt="FuzzingBrain Logo" class="brain-logo">
+                        <h1>FuzzingBrain</h1>
+                    </a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+                </button>
+                <nav class="nav" aria-label="Main navigation">
+                    <a href="documentation.html">Docs</a>
+                    <a href="quickstart.html">Quickstart</a>
+                    <a href="benchmark.html">Benchmark</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="disclosures.html" class="nav-active">Disclosures</a>
+                    <a href="index.html#results">Results</a>
+                    <a href="https://github.com/o2lab/afc-crs-all-you-need-is-a-fuzzing-brain" class="nav-cta" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="docs-container" style="display:block;">
+            <section aria-labelledby="findings-title" style="padding: var(--spacing-xl) 0;">
+                <h2 id="findings-title" class="hero-title" style="font-size: var(--font-size-2xl);">Selected research findings</h2>
+                <p class="hero-subtitle">50 reports from the AGF and O2 collections. The first 11 have a verified CVE identifier. A dash means the collection has no verified CVE for that entry.</p>
+                <p>Each entry links to a public advisory, issue, or fix. Credits follow the advisory or research record. Some findings also appear in the <a href="disclosures.html">public disclosures archive</a>.</p>
+                <div class="vuln-table-wrapper" tabindex="0" role="region" aria-label="Research findings">
+                    <table class="vuln-table">
+                        <thead><tr><th scope="col">Project</th><th scope="col">CVE</th><th scope="col">Finding</th><th scope="col">Recorded credit</th><th scope="col">Source</th></tr></thead>
+                        <tbody>
+<tr><td>alsa-lib</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-56109">CVE-2026-56109</a></td><td>Double-free / invalid pointer dereference in alsa-lib config parser (parse_def) via crafted configuration text</td><td>Dmitrijs Trizna, Luigino Camastra, Guido Vranken, Ze Sheng (Aisle Research)</td><td><a href="https://lore.kernel.org/alsa-devel/CAGt8pqBU0p2voB+qHxWGcNJrKHAcBhAyHUUBPLBN-Yj_SiV6MQ@mail.gmail.com/">Upstream record</a></td></tr>
+<tr><td>capstone</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-55893">CVE-2026-55893</a></td><td>Heap-buffer-overflow in SH disassembler set_reg_n via cs_disasm_iter (SH2A/SH4A+FPU)</td><td>Luigino Camastra, Dimitrijs Trizna, Zee Sheng, Guido Vranken (Aisle Research)</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-55893">CVE record</a></td></tr>
+<tr><td>capstone</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-55894">CVE-2026-55894</a></td><td>Out-of-bounds read in SH disassembler sh_disassemble via cs_disasm_iter (SH2A/SH4A+FPU)</td><td>Luigino Camastra, Dimitrijs Trizna, Zee Sheng, Guido Vranken (Aisle Research)</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-55894">CVE record</a></td></tr>
+<tr><td>imagemagick</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-130669">CVE-2026-130669</a></td><td>Reachable assertion / NULL deref in -subimage with a single-image list (SimilarityImage -&gt; SetGeometry)</td><td>OwenSanzas</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-130669">CVE record</a></td></tr>
+<tr><td>imagemagick</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-130670">CVE-2026-130670</a></td><td>Heap-buffer-overflow READ in ImportBGROQuantum: GetQuantumExtent() under-counts BGRO channels</td><td>OwenSanzas</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-130670">CVE record</a></td></tr>
+<tr><td>imagemagick</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-23874">CVE-2026-23874</a></td><td>Stack overflow via recursive MSL write</td><td>OwenSanzas</td><td><a href="https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-9vj4-wc7r-p844">Upstream record</a></td></tr>
+<tr><td>imagemagick</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-23952">CVE-2026-23952</a></td><td>NULL pointer dereference in MSL comment tag</td><td>OwenSanzas</td><td><a href="https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-5vx3-wx4q-6cj8">Upstream record</a></td></tr>
+<tr><td>imagemagick</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-49218">CVE-2026-49218</a></td><td>Policy bypass in DCM decoder produces an image with invalid dimensions</td><td>OwenSanzas</td><td><a href="https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8pj9-6897-74xc">Upstream record</a></td></tr>
+<tr><td>imagemagick</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-53460">CVE-2026-53460</a></td><td>Excessive memory allocation in AcquireKernelInfo when parsing a Gaussian kernel string with large radius</td><td>OwenSanzas</td><td><a href="https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-q62c-h75r-2xhc">Upstream record</a></td></tr>
+<tr><td>libpng</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-46675">CVE-2026-46675</a></td><td>Use-after-free in the sequential PNG reader after incomplete metadata decompression</td><td>Ze</td><td><a href="https://seclists.org/oss-sec/2026/q3/977">Maintainer advisory</a></td></tr>
+<tr><td>wireshark</td><td><a href="https://www.cve.org/CVERecord?id=CVE-2026-15171">CVE-2026-15171</a></td><td>NULL pointer dereference (SEGV) in ssh_keylog_process_line via empty hex cookie/key in a pcapng SSH Decryption Secrets Block</td><td>Dmitrijs Trizna</td><td><a href="https://gitlab.com/wireshark/wireshark/-/work_items/21378">Upstream record</a></td></tr>
+<tr><td>FreeRDP</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Pre-Auth Memory Leak in FreeRDP NTLM AuthenticateMessage Parser Failure Path</td><td>O2 Security Team (FuzzingBrain)</td><td><a href="https://github.com/FreeRDP/FreeRDP/pull/12609">Upstream record</a></td></tr>
+<tr><td>arrow</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Apache Arrow Substrait deserialization reaches `Unreachable()` / `std::abort()` on a `SimpleExtensionDeclaration` with an unset `mapping_type` oneof</td><td>Ze Sheng (O2Lab &amp; TAMU) / Aisle Research</td><td><a href="https://github.com/apache/arrow/issues/50231">Upstream record</a></td></tr>
+<tr><td>auth0-spa-js</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Worker retains refresh tokens after logout() — silent token re-mint post-logout</td><td>O2 Security Team (Aisle Research)</td><td><a href="https://github.com/auth0/auth0-spa-js/pull/1597">Upstream record</a></td></tr>
+<tr><td>avro</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Wrong accessor in `avro_generic_map_class()` reinterprets a map schema as an array (schema.c:462)</td><td>Ze Sheng (O2Lab &amp; TAMU) / Aisle Research</td><td><a href="https://github.com/apache/avro/pull/3823">Upstream record</a></td></tr>
+<tr><td>brotli</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>brotli CLI CopyStat path-based chmod/chown after fclose() — TOCTOU symlink-following</td><td>O2 Security Team (Aisle Research)</td><td><a href="https://github.com/google/brotli/pull/1463">Upstream record</a></td></tr>
+<tr><td>chromium</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Denial of Service via Infinite Recode Loop in libaom AV1 SVC Encoder (encode_with_recode_loop_and_filter → av1_resize_plane)</td><td>O2 Security Team (Chrome maintenance fuzzing campaign)</td><td><a href="https://aomedia-review.googlesource.com/c/aom/+/211381">Upstream record</a></td></tr>
+<tr><td>chromium</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Empty-Vector OOB in printing::ParsePpdCapabilities PaperList Default Selection (Browser-Process DoS via Rogue Printer)</td><td>O2 Security Team (Chrome maintenance fuzzing campaign)</td><td><a href="https://chromium-review.googlesource.com/7832102">Upstream record</a></td></tr>
+<tr><td>curl</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>curl: option credentials leak across https-&gt;http same-host redirect (scheme ignored in origin comparison)</td><td>O2 Security Team (Aisle Research)</td><td><a href="https://github.com/curl/curl/commit/a15483c4caa746a265749071c0532fdf7f53e252">Upstream record</a></td></tr>
+<tr><td>dtc</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Misaligned Memory Access in fdt32_to_cpu() During FDT Node Traversal</td><td>O2Lab FuzzingBrain</td><td><a href="https://github.com/dgibson/dtc/issues/178">Upstream record</a></td></tr>
+<tr><td>fwupd</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>CAB MSZIP Decompression Bomb</td><td>O2 Security Team</td><td><a href="https://github.com/fwupd/fwupd/pull/9797">Upstream record</a></td></tr>
+<tr><td>fwupd</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Integer Underflow in sbatlevel Section Parser</td><td>O2 Security Team</td><td><a href="https://github.com/fwupd/fwupd/commit/286f8000719fbc1524f4d0d8efcd30fafebb9674">Upstream record</a></td></tr>
+<tr><td>glslang</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>OOB read (empty TArraySizes) in glslang HLSL parser via hasUnsized in acceptParameterDeclaration</td><td>Luigino</td><td><a href="https://github.com/KhronosGroup/glslang/issues/4288">Upstream record</a></td></tr>
+<tr><td>goose</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Deeplink module-state race causes cross-window deep link contamination</td><td>O2 Security Team (Aisle Research)</td><td><a href="https://github.com/aaif-goose/goose/pull/9273">Upstream record</a></td></tr>
+<tr><td>goose</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>OIDC proxy MAX_TOKEN_AGE_SECONDS bypasses exp check (expired token replay)</td><td>O2 Security Team (Aisle Research)</td><td><a href="https://github.com/aaif-goose/goose/pull/8839">Upstream record</a></td></tr>
+<tr><td>gson</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Uncaught NullPointerException (key == null) deserializing a JSON object with a null key into a Map</td><td>Ze</td><td><a href="https://github.com/google/gson/issues/3037">Upstream record</a></td></tr>
+<tr><td>harfbuzz</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>OOB Write in HarfBuzz fontations Glyph-Name Callback with size == 0</td><td>O2 Security Team (FuzzingBrain)</td><td><a href="https://github.com/harfbuzz/harfbuzz/pull/5947">Upstream record</a></td></tr>
+<tr><td>icu</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Use-After-Free / Null Pointer Dereference in TransliterationRule Destructor</td><td>O2 Security Team (FuzzingBrain)</td><td><a href="https://unicode-org.atlassian.net/browse/ICU-23365">Upstream record</a></td></tr>
+<tr><td>open62541</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Assertion Failure in PubSub JSON NetworkMessage Decoder</td><td>O2Lab Security Team (AI-assisted fuzzing)</td><td><a href="https://github.com/open62541/open62541/pull/7680">Upstream record</a></td></tr>
+<tr><td>GNU Binutils</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>OOM in rust_demangle via unbounded lifetime count in demangle_binder</td><td>O2Lab Security Team</td><td><a href="https://sourceware.org/cgit/binutils-gdb/commit/?id=74b48014179ed612ed0ea6ee4abf3b2102ef764d">Upstream record</a></td></tr>
+<tr><td>libavif</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>SEGV / out-of-bounds read in `avifROStreamReadBoxHeaderPartial()` on a crafted ISOBMFF box header (src/stream.c)</td><td>Ze Sheng (O2Lab &amp; TAMU) / Aisle Research</td><td><a href="https://github.com/AOMediaCodec/libavif/issues/3275">Upstream record</a></td></tr>
+<tr><td>libavif</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap Buffer Overflow in libavif Android JNI via Signed-Int Length Sign-Extension</td><td>O2 Security Team (FuzzingBrain)</td><td><a href="https://github.com/AOMediaCodec/libavif/pull/3178">Upstream record</a></td></tr>
+<tr><td>libheif</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap-buffer-overflow in heif_image_crop via integer underflow in ImageComponent::crop</td><td>Ze</td><td><a href="https://github.com/strukturag/libheif/issues/1746">Upstream record</a></td></tr>
+<tr><td>libheif</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Reachable assertion has_sequence() in HeifContext::get_track via public heif_context_get_track on a non-sequence file</td><td>Dmitrijs</td><td><a href="https://github.com/strukturag/libheif/issues/1844">Upstream record</a></td></tr>
+<tr><td>libssh2</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Memory leak in knownhost_add() base64 error path — attacker-controlled up to 254 bytes/line</td><td>Ze</td><td><a href="https://github.com/libssh2/libssh2/issues/1957">Upstream record</a></td></tr>
+<tr><td>libssh2</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Memory leak: bn_exponent (BN_new) never freed in gen_publickey_from_ecdsa_openssh_priv_data (OpenSSL&lt;3.0 path)</td><td>Ze</td><td><a href="https://github.com/libssh2/libssh2/issues/2079">Upstream record</a></td></tr>
+<tr><td>mongoose</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap-buffer-overflow WRITE in mg_match (capture-array overflow)</td><td>Ze</td><td><a href="https://github.com/cesanta/mongoose/issues/3393">Upstream record</a></td></tr>
+<tr><td>mongoose</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Out-of-bounds READ past the recv_queue buffer in ppp_rx — fixed-length mg_hexdump() ignores the PPP payload size</td><td>Ze</td><td><a href="https://github.com/cesanta/mongoose/releases/tag/7.22">Release notes</a></td></tr>
+<tr><td>mupdf</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Use-of-uninitialized-value in skip_language_code_utf8 (PDF text field stream value)</td><td>Ze</td><td><a href="https://bugs.ghostscript.com/show_bug.cgi?id=709822">Upstream record</a></td></tr>
+<tr><td>ndpi</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>nDPI Heap OOB Read in ndpi_hex_decode via Unbounded sscanf Over Non-NUL-Terminated Borrowed Buffer (ndpi_decode_tls_blocks)</td><td>O2 Security Team (Aisle Research)</td><td><a href="https://github.com/ntop/nDPI/pull/3163">Upstream record</a></td></tr>
+<tr><td>net-snmp</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap use-after-free in snmpd SMUX RReq DELETE handling (smux_rreq_process dereferences freed handler reginfo)</td><td>Ze</td><td><a href="https://github.com/net-snmp/net-snmp/issues/1098">Upstream record</a></td></tr>
+<tr><td>net-snmp</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap-buffer-overflow in `convert_v2pdu_to_v1()` on the agent trap-sending path (agent/agent_trap.c)</td><td>Ze Sheng (O2Lab &amp; TAMU) / Aisle Research</td><td><a href="https://github.com/net-snmp/net-snmp/issues/1103">Upstream record</a></td></tr>
+<tr><td>openssl</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap-buffer-overflow READ in gid_cb when parsing malformed -groups list</td><td>Ze</td><td><a href="https://github.com/openssl/openssl/issues/31315">Upstream record</a></td></tr>
+<tr><td>openssl</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Stack Buffer Over-Read in DES OFB/CFB64 via Unchecked num Parameter</td><td>O2Lab</td><td><a href="https://github.com/openssl/openssl/commit/134342e194a23b1d3cc0687b05d97cfdd0f31c4a">Upstream record</a></td></tr>
+<tr><td>orc</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Uncontrolled multi-TB allocation in Apache Arrow C++ ORC reader via unbounded PostScript `compression_block_size`</td><td>Ze Sheng (O2Lab &amp; TAMU) / Aisle Research</td><td><a href="https://github.com/apache/orc/issues/2650">Upstream record</a></td></tr>
+<tr><td>ots</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>NULL Pointer Dereference in OTS ProcessGeneric() with TABLE_ACTION_PASSTHRU</td><td>O2 Security Team (FuzzingBrain)</td><td><a href="https://github.com/khaledhosny/ots/pull/309">Upstream record</a></td></tr>
+<tr><td>pdfbox</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Type Confusion DoS in PDInlineImage.getDecode</td><td>Ze Sheng</td><td><a href="https://github.com/apache/pdfbox/commit/159ae247">Upstream record</a></td></tr>
+<tr><td>simdutf</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap buffer overflow in convert_utf16_to_utf8_safe due to write-before-check pattern</td><td>O2 Security Team</td><td><a href="https://github.com/simdutf/simdutf/pull/912">Upstream record</a></td></tr>
+<tr><td>spirv-tools</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Heap-buffer-overflow read in FriendlyNameMapper::ParseInstruction via OpTypePointer short word-count under HANDLE_UNKNOWN_OPCODES</td><td>Ze</td><td><a href="https://github.com/KhronosGroup/SPIRV-Tools/issues/6664">Upstream record</a></td></tr>
+<tr><td>spirv-tools</td><td><span aria-label="No verified CVE in this collection">—</span></td><td>Reachable abort/SIGABRT in OrderBlocks (unordered_map::at key not found) during disassembly</td><td>Ze</td><td><a href="https://github.com/KhronosGroup/SPIRV-Tools/issues/6755">Upstream record</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>© 2026 All You Need Is A Fuzzing Brain Research Team</p>
+                    <p>Open source research advancing automated vulnerability discovery</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/fuzzingbrain"><img src="assets/images/fuzzbrain.jpg" alt="GitHub" class="footer-logo"> GitHub</a>
+                    <a href="https://aicyberchallenge.com/"><svg width="16" height="16" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> DARPA AIxCC</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js?v=20260720"></script>
+</body>
+</html>
