@@ -3036,9 +3036,9 @@ a.resource-card h3 { color: var(--text-primary); }
     .results-cta { flex-direction: column; }
 }
 
-.latest-findings { margin: 2rem 0; }
+.latest-findings { margin: 1.75rem 0 0; }
 .latest-list { list-style: none; padding: 0; margin: 0.75rem 0 1rem; display: grid; gap: 0.5rem; }
-.latest-item { font-size: 0.95rem; line-height: 1.5; }
+.latest-item { font-size: 0.85rem; line-height: 1.5; }
 .latest-project { font-family: 'JetBrains Mono', monospace; font-weight: 600; margin-right: 0.5rem; }
 .latest-item a { font-family: 'JetBrains Mono', monospace; margin-right: 0.5rem; }
 .latest-desc { opacity: 0.75; }
