@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20260720">
+    <link rel="stylesheet" href="styles.css?v=20261215">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
 </head>
 <body class="theme-terminal">
@@ -257,6 +257,24 @@
                         </div>
                     </div>
 
+                    <div class="latest-findings">
+                        <span class="project-log-label">// latest_findings</span>
+                        <ul class="latest-list">
+                        <li class="latest-item"><span class="latest-project">alsa-lib</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-56109">CVE-2026-56109</a> <span class="latest-desc">Double-free / invalid pointer dereference in alsa-lib config parser (parse_def) via crafted configuration text</span></li>
+                        <li class="latest-item"><span class="latest-project">capstone</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-55893">CVE-2026-55893</a> <span class="latest-desc">Heap-buffer-overflow in SH disassembler set_reg_n via cs_disasm_iter (SH2A/SH4A+FPU)</span></li>
+                        <li class="latest-item"><span class="latest-project">capstone</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-55894">CVE-2026-55894</a> <span class="latest-desc">Out-of-bounds read in SH disassembler sh_disassemble via cs_disasm_iter (SH2A/SH4A+FPU)</span></li>
+                        <li class="latest-item"><span class="latest-project">imagemagick</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-130669">CVE-2026-130669</a> <span class="latest-desc">Reachable assertion / NULL deref in -subimage with a single-image list (SimilarityImage -&gt; SetGeometry)</span></li>
+                        <li class="latest-item"><span class="latest-project">imagemagick</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-130670">CVE-2026-130670</a> <span class="latest-desc">Heap-buffer-overflow READ in ImportBGROQuantum: GetQuantumExtent() under-counts BGRO channels</span></li>
+                        <li class="latest-item"><span class="latest-project">imagemagick</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-23874">CVE-2026-23874</a> <span class="latest-desc">Stack overflow via recursive MSL write</span></li>
+                        <li class="latest-item"><span class="latest-project">imagemagick</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-23952">CVE-2026-23952</a> <span class="latest-desc">NULL pointer dereference in MSL comment tag</span></li>
+                        <li class="latest-item"><span class="latest-project">imagemagick</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-49218">CVE-2026-49218</a> <span class="latest-desc">Policy bypass in DCM decoder produces an image with invalid dimensions</span></li>
+                        <li class="latest-item"><span class="latest-project">imagemagick</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-53460">CVE-2026-53460</a> <span class="latest-desc">Excessive memory allocation in AcquireKernelInfo when parsing a Gaussian kernel string with large radius</span></li>
+                        <li class="latest-item"><span class="latest-project">libpng</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-46675">CVE-2026-46675</a> <span class="latest-desc">Use-after-free in the sequential PNG reader after incomplete metadata decompression</span></li>
+                        <li class="latest-item"><span class="latest-project">wireshark</span> <a href="https://www.cve.org/CVERecord?id=CVE-2026-15171">CVE-2026-15171</a> <span class="latest-desc">NULL pointer dereference (SEGV) in ssh_keylog_process_line via empty hex cookie/key in a pcapng SSH Decryption Secrets Block</span></li>
+                        </ul>
+                        <a href="findings.html" class="resource-link">All 50 selected findings</a>
+                    </div>
+
                     <div class="project-log">
                         <span class="project-log-label">// affected_projects</span>
                         <div class="strategy-types">
@@ -430,6 +448,6 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
-    <script src="script.js?v=20260720"></script>
+    <script src="script.js?v=20261215"></script>
 </body>
 </html>
